@@ -4,6 +4,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { CheckIcon, CopyIcon } from 'lucide-react';
+import { ScaffoldBackground } from './components/ScaffoldBackground';
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
@@ -15,7 +16,8 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white overflow-hidden">
+    <div className="min-h-screen text-white overflow-hidden relative">
+      <ScaffoldBackground />
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
@@ -141,9 +143,9 @@ export default function Home() {
           {/* Terminal Block */}
           <div className="flex justify-center mb-12">
             <div className="w-full max-w-md">
-              <div className="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden shadow-2xl hover:border-slate-700 transition-colors duration-200">
+              <div className="bg-slate-900/95 backdrop-blur-md border border-slate-700/60 rounded-lg overflow-hidden shadow-2xl hover:border-slate-600 transition-colors duration-200 ring-1 ring-emerald-500/10">
                 {/* Terminal Header */}
-                <div className="bg-slate-800 px-4 py-3 flex items-center gap-2 border-b border-slate-700">
+                <div className="bg-slate-800/95 px-4 py-3 flex items-center gap-2 border-b border-slate-700/60">
                   <div className="w-3 h-3 rounded-full bg-red-500"></div>
                   <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
                   <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
@@ -157,7 +159,7 @@ export default function Home() {
                     <span className="text-slate-100">npx create-toro@latest</span>
                     <button
                       onClick={handleCopy}
-                      className="ml-auto p-2 rounded-md hover:bg-slate-800 transition-all duration-200 opacity-0 group-hover/terminal:opacity-100 flex items-center justify-center"
+                      className="ml-auto p-2 rounded-md hover:bg-slate-700 transition-all duration-200 opacity-0 group-hover/terminal:opacity-100 flex items-center justify-center"
                       aria-label="Copy to clipboard"
                     >
                       {copied ? (
@@ -188,8 +190,8 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div className="md:order-2">
                 {/* Visual mockup - Contract Debugger UI */}
-                <div className="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-2xl">
-                  <div className="bg-slate-900 px-4 py-3 border-b border-slate-700 flex items-center gap-2">
+                <div className="bg-slate-800/80 backdrop-blur-sm rounded-xl border border-slate-700 overflow-hidden shadow-2xl">
+                  <div className="bg-slate-900/80 px-4 py-3 border-b border-slate-700 flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
                     <span className="text-xs font-mono text-slate-400">
                       debug @ contracts.toro
@@ -206,7 +208,7 @@ export default function Home() {
                           LIVE
                         </span>
                       </div>
-                      <div className="bg-slate-900 rounded p-3 space-y-1">
+                      <div className="bg-slate-900/80 rounded p-3 space-y-1">
                         <div className="text-xs font-mono text-slate-400">
                           <span className="text-slate-600">&gt;</span>{' '}
                           <span className="text-emerald-400">Transfer</span>
@@ -233,13 +235,13 @@ export default function Home() {
 
                     {/* Status */}
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-slate-900 rounded p-2">
+                      <div className="bg-slate-900/80 rounded p-2">
                         <div className="text-xs text-slate-500 mb-1">gas_used</div>
                         <div className="text-sm font-mono text-emerald-400">
                           125,432
                         </div>
                       </div>
-                      <div className="bg-slate-900 rounded p-2">
+                      <div className="bg-slate-900/80 rounded p-2">
                         <div className="text-xs text-slate-500 mb-1">status</div>
                         <div className="text-sm font-mono text-emerald-400">
                           ✓ Success
@@ -273,7 +275,7 @@ export default function Home() {
                 {/* Visual mockup - Web3 Components */}
                 <div className="space-y-4">
                   {/* Connect Wallet Button */}
-                  <div className="bg-slate-800 rounded-lg p-6 border border-slate-700 hover:border-emerald-500/50 transition-all duration-200">
+                  <div className="bg-slate-800/80 backdrop-blur-sm rounded-lg p-6 border border-slate-700 hover:border-emerald-500/50 transition-all duration-200">
                     <button className="w-full py-3 px-4 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-lg font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/50">
                       Connect Wallet
                     </button>
@@ -281,14 +283,14 @@ export default function Home() {
 
                   {/* Balance Cards */}
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-slate-800 rounded-lg p-4 border border-slate-700 hover:border-slate-600 transition-colors duration-200">
+                    <div className="bg-slate-800/80 backdrop-blur-sm rounded-lg p-4 border border-slate-700 hover:border-slate-600 transition-colors duration-200">
                       <div className="text-xs text-slate-500 mb-2">Balance</div>
                       <div className="text-xl font-mono text-emerald-400 font-bold">
                         5.234
                       </div>
                       <div className="text-xs text-slate-600 mt-1">TORO</div>
                     </div>
-                    <div className="bg-slate-800 rounded-lg p-4 border border-slate-700 hover:border-slate-600 transition-colors duration-200">
+                    <div className="bg-slate-800/80 backdrop-blur-sm rounded-lg p-4 border border-slate-700 hover:border-slate-600 transition-colors duration-200">
                       <div className="text-xs text-slate-500 mb-2">Value</div>
                       <div className="text-xl font-mono text-emerald-400 font-bold">
                         $523.40
@@ -298,7 +300,7 @@ export default function Home() {
                   </div>
 
                   {/* Address Pill */}
-                  <div className="bg-slate-800 rounded-lg p-4 border border-slate-700 hover:border-slate-600 transition-colors duration-200">
+                  <div className="bg-slate-800/80 backdrop-blur-sm rounded-lg p-4 border border-slate-700 hover:border-slate-600 transition-colors duration-200">
                     <div className="text-xs text-slate-500 mb-2">Address</div>
                     <div className="flex items-center justify-between gap-3">
                       <code className="text-sm font-mono text-slate-300 bg-slate-900 px-3 py-1 rounded">
