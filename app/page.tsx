@@ -149,7 +149,7 @@ export default function Home() {
                   <div className="w-3 h-3 rounded-full bg-red-500"></div>
                   <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
                   <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
-                  <span className="text-xs text-slate-400 ml-auto">zsh</span>
+                  <span className="text-xs text-slate-400 ml-auto">bash</span>
                 </div>
 
                 {/* Terminal Content */}
