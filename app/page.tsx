@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { CheckIcon, CopyIcon } from 'lucide-react';
 import { ScaffoldBackground } from './components/ScaffoldBackground';
+import ScaffoldToroLogo from './components/ScaffoldToroLogo';
 
 export default function Home() {
   const [copied, setCopied] = useState(false);
@@ -24,74 +25,9 @@ export default function Home() {
           {/* Logo + Brand Name */}
           <div className="flex items-center gap-3 group">
             <div className="w-10 h-10 relative shrink-0">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 400 400"
-                width="100%"
-                height="100%"
-              >
-                <defs>
-                  <linearGradient id="topG" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#86EFAC" />
-                    <stop offset="100%" stopColor="#4ADE80" />
-                  </linearGradient>
-                  <linearGradient id="leftG" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#22C55E" />
-                    <stop offset="100%" stopColor="#16A34A" />
-                  </linearGradient>
-                  <linearGradient id="rightG" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#16A34A" />
-                    <stop offset="100%" stopColor="#15803D" />
-                  </linearGradient>
-                </defs>
-
-                <g stroke="#CBD5E1" strokeWidth="2" fill="none" strokeLinecap="round">
-                  <path d="M 78.76 130 L 200 60" />
-                  <path d="M 78.76 200 L 260.62 95" />
-                  <path d="M 78.76 270 L 321.24 130" />
-                  <path d="M 139.38 305 L 321.24 200" />
-                  <path d="M 200 340 L 321.24 270" />
-
-                  <path d="M 200 60 L 321.24 130" />
-                  <path d="M 139.38 95 L 321.24 200" />
-                  <path d="M 78.76 130 L 321.24 270" />
-                  <path d="M 78.76 200 L 260.62 305" />
-                  <path d="M 78.76 270 L 200 340" />
-
-                  <path d="M 78.76 130 L 78.76 270" />
-                  <path d="M 139.38 95 L 139.38 305" />
-                  <path d="M 200 60 L 200 340" />
-                  <path d="M 260.62 95 L 260.62 305" />
-                  <path d="M 321.24 130 L 321.24 270" />
-                </g>
-
-                <path
-                  d="M 200 60 L 321.24 130 L 321.24 270 L 200 340 L 78.76 270 L 78.76 130 Z"
-                  stroke="#94A3B8"
-                  strokeWidth="4"
-                  fill="none"
-                  strokeLinejoin="round"
-                />
-
-                <g stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round">
-                  <polygon points="200,200 139.38,165 200,130 260.62,165" fill="url(#topG)" />
-                  <polygon points="200,200 139.38,165 139.38,235 200,270" fill="url(#leftG)" />
-                  <polygon points="200,200 260.62,165 260.62,235 200,270" fill="url(#rightG)" />
-                </g>
-
-                <g fill="#FFFFFF" strokeWidth="2.5">
-                  <g stroke="#94A3B8">
-                    <circle cx="200" cy="60" r="5" />
-                    <circle cx="321.24" cy="130" r="5" />
-                    <circle cx="321.24" cy="270" r="5" />
-                    <circle cx="200" cy="340" r="5" />
-                    <circle cx="78.76" cy="270" r="5" />
-                    <circle cx="78.76" cy="130" r="5" />
-                  </g>
-                </g>
-              </svg>
+             <ScaffoldToroLogo />
             </div>
-            <span className="text-xl font-bold bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
+            <span className="text-xl font-bold font-mono bg-linear-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
               Scaffold-Toro
             </span>
           </div>
@@ -99,13 +35,15 @@ export default function Home() {
           {/* Links */}
           <div className="flex items-center gap-8">
             <a
-              href="#"
+              href="https://github.com/toronet-guidl/create-toro"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-slate-300 hover:text-emerald-400 transition-colors duration-200 font-medium"
             >
               Docs
             </a>
             <a
-              href="https://github.com/toronet-guidl/scaffold-toro"
+              href="https://github.com/toronet-guidl/create-toro"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg border border-slate-700 text-slate-300 hover:border-emerald-500 hover:text-emerald-400 hover:bg-emerald-950/20 transition-all duration-200 font-medium"
@@ -126,7 +64,7 @@ export default function Home() {
         <div className="relative max-w-4xl mx-auto text-center">
           {/* Main Headline */}
           <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-emerald-300 via-emerald-400 to-emerald-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-emerald-300 via-emerald-400 to-emerald-500 bg-clip-text text-transparent">
               Everything you need
             </span>
             <br />
@@ -183,7 +121,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-slate-950 to-slate-900/50">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-slate-950 to-slate-900/50">
         <div className="max-w-6xl mx-auto">
           <div className="space-y-20">
             {/* Feature 1: Debug Contracts */}
@@ -276,7 +214,7 @@ export default function Home() {
                 <div className="space-y-4">
                   {/* Connect Wallet Button */}
                   <div className="bg-slate-800/80 backdrop-blur-sm rounded-lg p-6 border border-slate-700 hover:border-emerald-500/50 transition-all duration-200">
-                    <button className="w-full py-3 px-4 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-lg font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/50">
+                    <button className="w-full py-3 px-4 bg-linear-to-r from-emerald-500 to-emerald-600 text-white rounded-lg font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/50">
                       Connect Wallet
                     </button>
                   </div>
@@ -344,7 +282,7 @@ export default function Home() {
           </p>
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-emerald-500 to-emerald-600 text-white rounded-lg font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/50 hover:scale-105"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-linear-to-r from-emerald-500 to-emerald-600 text-white rounded-lg font-medium hover:from-emerald-600 hover:to-emerald-700 transition-all duration-200 hover:shadow-lg hover:shadow-emerald-500/50 hover:scale-105"
           >
             {copied ? (
               <>
