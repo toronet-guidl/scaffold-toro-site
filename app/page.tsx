@@ -55,7 +55,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-32 pb-4 px-4 sm:px-6 lg:px-8">
         {/* Background glow effects */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-20 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl opacity-20"></div>
@@ -97,7 +97,7 @@ export default function Home() {
                     <span className="text-slate-100">npx create-toro@latest</span>
                     <button
                       onClick={handleCopy}
-                      className="ml-auto p-2 rounded-md hover:bg-slate-700 transition-all duration-200 opacity-0 group-hover/terminal:opacity-100 flex items-center justify-center"
+                      className="ml-auto p-2 rounded-md hover:bg-slate-700 transition-all duration-200 flex items-center justify-center"
                       aria-label="Copy to clipboard"
                     >
                       {copied ? (
@@ -107,14 +107,8 @@ export default function Home() {
                       )}
                     </button>
                   </div>
-                  <div className="mt-4 text-xs text-slate-500">
-                    creating new Scaffold-Toro project...
-                  </div>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 mt-3 text-center">
-                Hover and click to copy the command
-              </p>
             </div>
           </div>
         </div>
